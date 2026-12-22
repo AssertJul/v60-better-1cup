@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>V60 Better 1 Cup – James Hoffmann</title>
+<title>Better 1 Cup V60 – James Hoffmann</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -93,6 +93,7 @@
   }
 
   .calc-label {
+    display: block;
     font-family: 'DM Mono', monospace;
     font-size: 0.62rem;
     letter-spacing: 0.14em;
@@ -199,7 +200,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    overflow: hidden;
+    overflow-x: auto;
     margin-bottom: 1.8rem;
     animation: fadeUp 0.6s 0.3s ease both;
   }
@@ -356,7 +357,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    overflow: hidden;
+    overflow-x: auto;
     margin-bottom: 1.8rem;
     animation: fadeUp 0.6s 0.35s ease both;
   }
@@ -487,33 +488,33 @@
 
   <header>
     <div class="eyebrow">James Hoffmann · V60</div>
-    <h1><em>Better 1 Cup</em> Technique</h1>
-    <p class="subtitle">Generous bloom + 4 equal pours · optimized for small doses</p>
+    <h1><em>Better 1 Cup</em> V60</h1>
+    <p class="subtitle">Bloom + 4 timed pours · ratio 1:16.67</p>
   </header>
 
   <!-- CALCULATOR -->
   <div class="calc-card">
-    <div class="calc-label">Adjust coffee dose</div>
+    <label class="calc-label" for="doseSlider">Adjust coffee dose</label>
     <div class="slider-row">
-      <div class="dose-display" id="doseDisplay">17<span>grams</span></div>
-      <input type="range" min="15" max="18" step="0.5" value="17" id="doseSlider">
+      <div class="dose-display" id="doseDisplay">15<span>grams</span></div>
+      <input type="range" min="15" max="18" step="0.5" value="15" id="doseSlider">
     </div>
-    <div class="ratio-note">Ratio 1:16.7 → total water: <b id="totalWater">284</b> ml · bloom: <b id="bloomWater">57</b> ml · each pour: <b id="pourWater">~57</b> ml</div>
+    <div class="ratio-note">Ratio 1:16.67 → total water: <b id="totalWater">250</b>g · bloom: <b id="bloomWater">50</b>g · four more pours to 40%, 60%, 80%, and 100% of the total. Scaled targets are rounded to the nearest gram.</div>
   </div>
 
   <!-- STATS -->
   <div class="stats-row">
     <div class="stat-box">
-      <span class="stat-val" id="statDose">17g</span>
+      <span class="stat-val" id="statDose">15g</span>
       <span class="stat-label">Coffee</span>
     </div>
     <div class="stat-box">
-      <span class="stat-val" id="statTotal">284ml</span>
+      <span class="stat-val" id="statTotal">250g</span>
       <span class="stat-label">Total water</span>
     </div>
     <div class="stat-box">
-      <span class="stat-val">3:00</span>
-      <span class="stat-label">Target time</span>
+      <span class="stat-val">~3:00</span>
+      <span class="stat-label">Drawdown target</span>
     </div>
   </div>
 
@@ -580,23 +581,26 @@
 
     <div class="tip-row">
       <div class="tip-icon">⚖️</div>
-      <div class="tip-text"><b>Fixed ratio 1:16.7</b> – Multiply dose by 16.7 for total water. Bloom is always <b>~3.3× the dose</b>. The 4 pours split the remainder equally.</div>
+      <div class="tip-text"><b>Starting recipe:</b> 15g coffee to 250g water. Other doses are scaled at the same ratio, with each stage adding roughly one fifth of the water.</div>
     </div>
     <div class="tip-row">
       <div class="tip-icon">🌡️</div>
-      <div class="tip-text"><b>Water temperature:</b> Freshly boiled water (~95°C) for all roasts. No need to wait after boiling, unlike the Ultimate recipe.</div>
+      <div class="tip-text"><b>Coffee and water:</b> Start with a light–medium roast, a medium-fine grind, and water at <b>100°C / 212°F</b>.</div>
     </div>
     <div class="tip-row">
-      <div class="tip-icon">⏱️</div>
-      <div class="tip-text"><b>Drain too slow (&gt;3:30)</b> → grind <b>coarser</b>. Drain too fast (&lt;2:30) → grind <b>finer</b>. Do not change water amounts.</div>
+      <div class="tip-icon">🧺</div>
+      <div class="tip-text"><b>Prepare:</b> Use a paper filter. Rinse and heat the filter and brewer, discard the rinse water, then flatten the coffee bed and create a small well in the middle.</div>
     </div>
     <div class="tip-row">
       <div class="tip-icon">🔄</div>
-      <div class="tip-text"><b>The final swirl</b> (at 2:00) is essential – it levels the coffee bed and ensures even extraction to the end. Give it 2–3 gentle rotations.</div>
+      <div class="tip-text"><b>Technique:</b> Pour in steady circles, gently swirl after the bloom, and give the brewer another gentle swirl after the final pour.</div>
     </div>
     <div class="tip-row">
-      <div class="tip-icon">☕</div>
-      <div class="tip-text"><b>Difference from Ultimate:</b> The larger bloom (3.3×) and repeated small pours work better with doses under 20g, where the coffee bed is too small for the 2 large pours in the original recipe.</div>
+      <div class="tip-icon">⏱️</div>
+      <div class="tip-text"><b>Drawdown:</b> Let the coffee finish draining. Around <b>3:00</b> is a guide, not a deadline; some variation is normal, and taste matters most.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-text">Recipe reference: <a href="https://aeroprecipe.com/recipes/james-hoffmann-better-1-cup-v60-technique" style="color:var(--accent2)">AeroPrecipe</a>.</div>
     </div>
   </div>
 
@@ -604,51 +608,35 @@
 
 <script>
   function calc(dose) {
-    const total = Math.round(dose * 16.7);
-    const bloom = Math.round(dose * 3.33);
-    const remaining = total - bloom;
-    const pour = Math.round(remaining / 4);
-    // adjust last pour for rounding
-    const pour4 = remaining - pour * 3;
-
-    return {
-      dose,
-      total,
-      bloom,
-      pour1: pour,
-      pour2: pour,
-      pour3: pour,
-      pour4,
-      t1: bloom,
-      t2: bloom + pour,
-      t3: bloom + pour * 2,
-      t4: bloom + pour * 3,
-      t5: total
-    };
+    const targets = Array.from({ length: 5 }, (_, i) =>
+      Math.round(dose * 50 / 3 * (i + 1) / 5)
+    );
+    const pours = targets.map((target, i) => target - (targets[i - 1] || 0));
+    return { total: targets[4], targets, pours };
   }
 
   function renderBrewTable(d) {
     const rows = [
-      { time: '0:00', cls: 'bloom-row', tag: 'bloom', action: 'Bloom – pre-wet + swirl', add: `+${d.bloom}ml`, total: `${d.bloom}ml` },
-      { time: '0:10', cls: 'action-row', tag: 'wait', action: 'Gently swirl V60 until all grounds are wet', add: '—', total: `${d.bloom}ml` },
-      { time: '0:45', cls: 'pour-row', tag: 'pour', action: 'Pour 1', add: `+${d.pour1}ml`, total: `${d.t2}ml` },
-      { time: '1:00', cls: 'action-row', tag: 'wait', action: 'Pause', add: '—', total: `${d.t2}ml` },
-      { time: '1:10', cls: 'pour-row', tag: 'pour', action: 'Pour 2', add: `+${d.pour2}ml`, total: `${d.t3}ml` },
-      { time: '1:20', cls: 'action-row', tag: 'wait', action: 'Pause', add: '—', total: `${d.t3}ml` },
-      { time: '1:30', cls: 'pour-row', tag: 'pour', action: 'Pour 3', add: `+${d.pour3}ml`, total: `${d.t4}ml` },
-      { time: '1:40', cls: 'action-row', tag: 'wait', action: 'Pause', add: '—', total: `${d.t4}ml` },
-      { time: '1:50', cls: 'pour-row', tag: 'pour', action: 'Pour 4', add: `+${d.pour4}ml`, total: `${d.t5}ml` },
-      { time: '2:00', cls: 'action-row', tag: 'final', action: 'Final swirl 2–3× · let drain completely', add: '—', total: `${d.t5}ml` },
-      { time: '3:00', cls: 'action-row', tag: 'wait', action: '✓ Done! Target: full drawdown', add: '—', total: `${d.t5}ml` },
+      { time: '0:00–0:10', cls: 'bloom-row', tag: 'bloom', label: 'Bloom', action: 'Pour to wet the coffee', add: `+${d.pours[0]}g`, total: `${d.targets[0]}g` },
+      { time: '0:10–0:15', cls: 'action-row', tag: 'wait', label: 'Swirl', action: 'Gently swirl the brewer', add: '—', total: `${d.targets[0]}g` },
+      { time: '0:15–0:45', cls: 'action-row', tag: 'wait', label: 'Wait', action: 'Let the coffee bloom', add: '—', total: `${d.targets[0]}g` },
+      { time: '0:45–1:00', cls: 'pour-row', tag: 'pour', label: 'Pour 1', action: 'Pour in steady circles to 40%', add: `+${d.pours[1]}g`, total: `${d.targets[1]}g` },
+      { time: '1:00–1:10', cls: 'action-row', tag: 'wait', label: 'Wait', action: 'Pause for 10 seconds', add: '—', total: `${d.targets[1]}g` },
+      { time: '1:10–1:20', cls: 'pour-row', tag: 'pour', label: 'Pour 2', action: 'Pour to 60%', add: `+${d.pours[2]}g`, total: `${d.targets[2]}g` },
+      { time: '1:20–1:30', cls: 'action-row', tag: 'wait', label: 'Wait', action: 'Pause for 10 seconds', add: '—', total: `${d.targets[2]}g` },
+      { time: '1:30–1:40', cls: 'pour-row', tag: 'pour', label: 'Pour 3', action: 'Pour to 80%', add: `+${d.pours[3]}g`, total: `${d.targets[3]}g` },
+      { time: '1:40–1:50', cls: 'action-row', tag: 'wait', label: 'Wait', action: 'Pause for 10 seconds', add: '—', total: `${d.targets[3]}g` },
+      { time: '1:50–2:00', cls: 'pour-row', tag: 'pour', label: 'Pour 4', action: 'Pour to 100%', add: `+${d.pours[4]}g`, total: `${d.targets[4]}g` },
+      { time: '2:00–2:05', cls: 'action-row', tag: 'final', label: 'Swirl', action: 'Gently swirl the brewer', add: '—', total: `${d.total}g` },
+      { time: '2:05–3:00', cls: 'action-row', tag: 'wait', label: 'Drawdown', action: 'Allow the coffee to drain; timing may vary', add: '—', total: `${d.total}g` },
+      { time: '3:00', cls: 'action-row', tag: 'final', label: 'Target', action: 'Check the drawdown and taste your coffee', add: '—', total: `${d.total}g` },
     ];
 
     const tagClass = { bloom: 'tag-bloom', pour: 'tag-pour', wait: 'tag-wait', final: 'tag-final' };
-    const tagLabel = { bloom: 'Bloom', pour: 'Pour', wait: 'Pause', final: 'Final' };
-
     document.getElementById('brewBody').innerHTML = rows.map(r => `
       <tr class="${r.cls}">
         <td class="time-cell">${r.time}</td>
-        <td class="action-cell"><span class="tag ${tagClass[r.tag]}">${tagLabel[r.tag]}</span>${r.action}</td>
+        <td class="action-cell"><span class="tag ${tagClass[r.tag]}">${r.label}</span>${r.action}</td>
         <td class="water-cell ${r.add === '—' ? 'water-none' : 'water-add'}">${r.add}</td>
         <td class="water-cell water-total">${r.total}</td>
       </tr>
@@ -658,12 +646,12 @@
   function renderAdaptTable(activeDose) {
     const doses = [15, 15.5, 16, 16.5, 17, 17.5, 18];
     const stages = [
-      { label: 'Bloom', fn: d => `${Math.round(d.bloom)}ml` },
-      { label: 'Pour 1', fn: d => `+${d.pour1}ml` },
-      { label: 'Pour 2', fn: d => `+${d.pour2}ml` },
-      { label: 'Pour 3', fn: d => `+${d.pour3}ml` },
-      { label: 'Pour 4', fn: d => `+${d.pour4}ml` },
-      { label: 'Total water', fn: d => `${d.total}ml` },
+      { label: 'Bloom', fn: d => `+${d.pours[0]}g` },
+      { label: 'Pour 1', fn: d => `+${d.pours[1]}g` },
+      { label: 'Pour 2', fn: d => `+${d.pours[2]}g` },
+      { label: 'Pour 3', fn: d => `+${d.pours[3]}g` },
+      { label: 'Pour 4', fn: d => `+${d.pours[4]}g` },
+      { label: 'Total water', fn: d => `${d.total}g` },
     ];
 
     const calcs = doses.map(calc);
@@ -681,18 +669,17 @@
     const d = calc(dose);
     document.getElementById('doseDisplay').innerHTML = `${dose}<span>grams</span>`;
     document.getElementById('totalWater').textContent = d.total;
-    document.getElementById('bloomWater').textContent = d.bloom;
-    document.getElementById('pourWater').textContent = d.pour1;
+    document.getElementById('bloomWater').textContent = d.pours[0];
     document.getElementById('statDose').textContent = `${dose}g`;
-    document.getElementById('statTotal').textContent = `${d.total}ml`;
+    document.getElementById('statTotal').textContent = `${d.total}g`;
     renderBrewTable(d);
     renderAdaptTable(dose);
+    if (lastStepIdx >= 0) highlightStep();
   }
 
   // TIMER
-  const ROW_TIMES  = [0,       10,     45,     60,     70,     80,     90,     100,    110,    120,     180];
-  // step types: bloom | wait | pour | wait | pour | wait | pour | wait | pour | final | done
-  const STEP_TYPES = ['bloom','wait','pour','wait','pour','wait','pour','wait','pour','final','done'];
+  const ROW_TIMES  = [0, 10, 15, 45, 60, 70, 80, 90, 100, 110, 120, 125, 180];
+  const STEP_TYPES = ['bloom','wait','wait','pour','wait','pour','wait','pour','wait','pour','final','wait','done'];
   const TOTAL_SECS = 180;
   let timerInterval = null;
   let timerElapsed = 0;
@@ -878,6 +865,7 @@
       timerRunning = false;
       document.getElementById('startStopBtn').textContent = 'Resume';
     } else {
+      highlightStep();
       timerInterval = setInterval(timerTick, 1000);
       timerRunning = true;
       document.getElementById('startStopBtn').textContent = 'Pause';
@@ -899,7 +887,7 @@
 
   const slider = document.getElementById('doseSlider');
   slider.addEventListener('input', () => update(parseFloat(slider.value)));
-  update(17);
+  update(15);
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# V60 Better 1 Cup – Interactive Brew Guide
+# Better 1 Cup V60 – Interactive Brew Guide
 
 An interactive web page based on **James Hoffmann's Better 1 Cup V60 technique**, built for anyone just getting started with pour-over coffee.
 
@@ -8,10 +8,12 @@ An interactive web page based on **James Hoffmann's Better 1 Cup V60 technique**
 
 This is a small, mobile-friendly tool that makes it easier to follow James Hoffmann's V60 recipe in real time. It includes:
 
-- A **dose calculator** (15–18g) that scales all water amounts automatically
+- A **dose calculator** (15–18g) that scales the 15g coffee to 250g water recipe and its five water additions
 - A **brew timer** that highlights the current step as you go
 - **Audio cues** — different sounds for bloom, pour starts and ends, pauses, and the end of the brew
 - An **adaptation table** and brewing tips
+
+The timer ends at the approximately 3:00 drawdown target, but the coffee may take longer to drain. The scaled doses are adaptations; water targets are rounded to the nearest gram.
 
 ## Who it's for
 
@@ -19,7 +21,7 @@ Beginners who want a structured starting point for V60 brewing. The goal is to h
 
 ## Credit
 
-The recipe, technique, and all brewing knowledge belong entirely to **James Hoffmann**. This page is simply an interactive presentation of his work to make it more accessible.
+The recipe and technique are credited to **James Hoffmann**. This page is an interactive presentation of the [AeroPrecipe recipe](https://aeroprecipe.com/recipes/james-hoffmann-better-1-cup-v60-technique).
 
 I am not claiming any credit for the recipe, nor monetizing this in any way. If you haven't seen James Hoffmann's original **[video](https://www.youtube.com/watch?v=1oB1oDrDkHM)**, go watch it, it's worth every second.
 
