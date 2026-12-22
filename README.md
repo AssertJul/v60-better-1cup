@@ -2,7 +2,7 @@
 
 An interactive web page based on **James Hoffmann's Better 1 Cup V60 technique**, built for anyone just getting started with pour-over coffee.
 
-→ **[Open the page](https://asserjul.github.io/v60-better-1cup/)**
+→ **[Open the page](https://assertjul.github.io/v60-better-1cup/)**
 
 ## What this is
 
