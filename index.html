@@ -705,8 +705,24 @@
     return `${m}:${String(s).padStart(2, '0')}`;
   }
 
+  let audioContext = null;
+
   function _audioCtx() {
-    return new (window.AudioContext || window.webkitAudioContext)();
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    return audioContext;
+  }
+
+  function resumeAudio() {
+    try {
+      const ctx = _audioCtx();
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(e => console.error('Could not resume audio playback:', e));
+      }
+    } catch (e) {
+      console.error('Could not initialize audio playback:', e);
+    }
   }
 
   // Short soft click – played on Start / Pause / Resume button press
@@ -721,7 +737,7 @@
       gain.gain.setValueAtTime(0.18, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
       osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.09);
-    } catch (e) {}
+    } catch (e) { console.error('Audio cue could not be played:', e); }
   }
 
   // Two rising tones – played when timer starts and Bloom step begins
@@ -739,7 +755,7 @@
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
         osc.start(t); osc.stop(t + 0.24);
       });
-    } catch (e) {}
+    } catch (e) { console.error('Audio cue could not be played:', e); }
   }
 
   // Single high ping – played when Pause / Final swirl steps begin
@@ -754,7 +770,7 @@
       gain.gain.setValueAtTime(0.35, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
       osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.2);
-    } catch (e) {}
+    } catch (e) { console.error('Audio cue could not be played:', e); }
   }
 
   // Longer flowing tone with slight detune – played when a Pour step begins
@@ -774,7 +790,7 @@
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
       osc1.start(ctx.currentTime); osc1.stop(ctx.currentTime + 0.7);
       osc2.start(ctx.currentTime); osc2.stop(ctx.currentTime + 0.7);
-    } catch (e) {}
+    } catch (e) { console.error('Audio cue could not be played:', e); }
   }
 
   // Two short descending tones – played when a Pour step ends
@@ -792,7 +808,7 @@
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
         osc.start(t); osc.stop(t + 0.16);
       });
-    } catch (e) {}
+    } catch (e) { console.error('Audio cue could not be played:', e); }
   }
 
   // Three descending tones – played when timer auto-stops at 3:00
@@ -810,7 +826,7 @@
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
         osc.start(t); osc.stop(t + 0.3);
       });
-    } catch (e) {}
+    } catch (e) { console.error('Audio cue could not be played:', e); }
   }
 
   function playSoundForStep(idx) {
@@ -854,6 +870,7 @@
   }
 
   document.getElementById('startStopBtn').addEventListener('click', () => {
+    resumeAudio();
     playButtonClick();
     if (timerRunning) {
       clearInterval(timerInterval);
