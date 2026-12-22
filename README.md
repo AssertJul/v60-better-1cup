@@ -10,7 +10,7 @@ This is a small, mobile-friendly tool that makes it easier to follow James Hoffm
 
 - A **dose calculator** (15–18g) that scales all water amounts automatically
 - A **brew timer** that highlights the current step as you go
-- **Audio cues** —> different sounds for bloom, pours, pauses, and the end of the brew
+- **Audio cues** — different sounds for bloom, pour starts and ends, pauses, and the end of the brew
 - An **adaptation table** and brewing tips
 
 ## Who it's for

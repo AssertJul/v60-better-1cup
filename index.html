@@ -777,6 +777,24 @@
     } catch (e) {}
   }
 
+  // Two short descending tones – played when a Pour step ends
+  function playPourCompleteSound() {
+    try {
+      const ctx = _audioCtx();
+      [880, 660].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const t = ctx.currentTime + i * 0.16;
+        gain.gain.setValueAtTime(0.35, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        osc.start(t); osc.stop(t + 0.16);
+      });
+    } catch (e) {}
+  }
+
   // Three descending tones – played when timer auto-stops at 3:00
   function playEndSound() {
     try {
@@ -808,7 +826,11 @@
     let activeIdx = -1;
     ROW_TIMES.forEach((t, i) => { if (timerElapsed >= t) activeIdx = i; });
     if (activeIdx !== lastStepIdx) {
-      playSoundForStep(activeIdx);
+      if (lastStepIdx >= 0 && STEP_TYPES[lastStepIdx] === 'pour') {
+        playPourCompleteSound();
+      } else {
+        playSoundForStep(activeIdx);
+      }
       lastStepIdx = activeIdx;
     }
     rows.forEach((row, i) => row.classList.toggle('active-step', i === activeIdx));
