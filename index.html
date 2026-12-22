@@ -711,15 +711,15 @@
     if (!audioContext) {
       audioContext = new (window.AudioContext || window.webkitAudioContext)();
     }
+    if (audioContext.state !== 'running' && audioContext.state !== 'closed') {
+      audioContext.resume().catch(e => console.error('Could not resume audio playback:', e));
+    }
     return audioContext;
   }
 
   function resumeAudio() {
     try {
-      const ctx = _audioCtx();
-      if (ctx.state === 'suspended') {
-        ctx.resume().catch(e => console.error('Could not resume audio playback:', e));
-      }
+      _audioCtx();
     } catch (e) {
       console.error('Could not initialize audio playback:', e);
     }
