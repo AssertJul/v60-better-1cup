@@ -8,12 +8,14 @@ An interactive web page based on **James Hoffmann's Better 1 Cup V60 technique**
 
 This is a small, mobile-friendly tool that makes it easier to follow James Hoffmann's V60 recipe in real time. It includes:
 
+- A recipe selection screen, with the one-cup guide available and a multi-person recipe coming soon
 - A **dose calculator** (15–18g) that scales the 15g coffee to 250g water recipe and its five water additions
 - A **brew timer** that highlights the current step as you go
 - **Audio cues** — different sounds for bloom, pour starts and ends, pauses, and the end of the brew
 - An **adaptation table** and brewing tips
 
 The timer ends at the approximately 3:00 drawdown target, but the coffee may take longer to drain. The scaled doses are adaptations; water targets are rounded to the nearest gram.
+Returning to recipe selection pauses a running timer; select the one-cup recipe again to resume it.
 
 ## Who it's for
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Better 1 Cup V60 – James Hoffmann</title>
+<title>V60 Brew Guide</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -80,6 +80,83 @@
     color: var(--muted);
     font-weight: 400;
     letter-spacing: 0.02em;
+  }
+
+  .recipe-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .recipe-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    min-height: 220px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+  }
+
+  button.recipe-option {
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  button.recipe-option:hover {
+    border-color: var(--accent);
+    background: var(--highlight);
+  }
+
+  .recipe-option:focus-visible, .back-btn:focus-visible {
+    outline: 2px solid var(--accent2);
+    outline-offset: 3px;
+  }
+
+  .recipe-option-label, .recipe-option-action {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .recipe-option-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--accent2);
+  }
+
+  .recipe-option-description {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .recipe-option-action { margin-top: auto; }
+  .recipe-option-unavailable .recipe-option-label,
+  .recipe-option-unavailable .recipe-option-action { color: var(--muted); }
+
+  .back-btn {
+    margin-bottom: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent2);
+    font: 0.7rem 'DM Mono', monospace;
+    cursor: pointer;
+  }
+
+  .selection-status {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.8rem;
   }
 
   /* CALCULATOR */
@@ -478,6 +555,8 @@
   }
 
   @media (max-width: 480px) {
+    .recipe-options { grid-template-columns: 1fr; }
+    .recipe-option { min-height: 180px; }
     .stats-row { grid-template-columns: repeat(3, 1fr); }
     th, td { padding: 0.6rem 0.8rem; }
   }
@@ -486,9 +565,35 @@
 <body>
 <div class="wrapper">
 
+  <main>
+  <section id="recipeSelection" aria-labelledby="selectionHeading">
+    <header>
+      <div class="eyebrow">V60 · Brew guide</div>
+      <h1 id="selectionHeading" tabindex="-1">Choose your <em>recipe</em></h1>
+      <p class="subtitle">How many are you brewing for?</p>
+    </header>
+    <div class="recipe-options">
+      <button class="recipe-option" id="oneCupBtn" type="button">
+        <span class="recipe-option-label">For one</span>
+        <span class="recipe-option-title">Better 1 Cup</span>
+        <span class="recipe-option-description">James Hoffmann's guided V60 recipe, with a timer and adjustable dose.</span>
+        <span class="recipe-option-action">Select recipe &rarr;</span>
+      </button>
+      <div class="recipe-option recipe-option-unavailable">
+        <span class="recipe-option-label">For sharing</span>
+        <h2 class="recipe-option-title">Multiple people</h2>
+        <p class="recipe-option-description">A V60 recipe for brewing more than one cup.</p>
+        <span class="recipe-option-action">Coming soon</span>
+      </div>
+    </div>
+    <p class="selection-status" id="selectionStatus" role="status"></p>
+  </section>
+
+  <section id="oneCupRecipe" aria-labelledby="recipeHeading" hidden>
+  <button class="back-btn" id="backToRecipesBtn" type="button">&larr; All recipes</button>
   <header>
     <div class="eyebrow">James Hoffmann · V60</div>
-    <h1><em>Better 1 Cup</em> V60</h1>
+    <h1 id="recipeHeading" tabindex="-1"><em>Better 1 Cup</em> V60</h1>
     <p class="subtitle">Bloom + 4 timed pours · ratio 1:16.67</p>
   </header>
 
@@ -604,6 +709,8 @@
     </div>
   </div>
 
+  </section>
+  </main>
 </div>
 
 <script>
@@ -685,6 +792,33 @@
   let timerElapsed = 0;
   let timerRunning = false;
   let lastStepIdx = -1;
+
+  const recipeSelection = document.getElementById('recipeSelection');
+  const oneCupRecipe = document.getElementById('oneCupRecipe');
+
+  document.getElementById('oneCupBtn').addEventListener('click', () => {
+    recipeSelection.hidden = true;
+    oneCupRecipe.hidden = false;
+    document.getElementById('recipeHeading').focus();
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById('backToRecipesBtn').addEventListener('click', () => {
+    const status = document.getElementById('selectionStatus');
+    if (timerRunning) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRunning = false;
+      document.getElementById('startStopBtn').textContent = 'Resume';
+      status.textContent = 'Your brew timer is paused. Select Better 1 Cup to resume it.';
+    } else {
+      status.textContent = '';
+    }
+    oneCupRecipe.hidden = true;
+    recipeSelection.hidden = false;
+    document.getElementById('selectionHeading').focus();
+    window.scrollTo(0, 0);
+  });
 
   function fmtTime(sec) {
     const m = Math.floor(sec / 60);
