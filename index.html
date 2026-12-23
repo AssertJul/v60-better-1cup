@@ -140,9 +140,6 @@
   }
 
   .recipe-option-action { margin-top: auto; }
-  .recipe-option-unavailable .recipe-option-label,
-  .recipe-option-unavailable .recipe-option-action { color: var(--muted); }
-
   .back-btn {
     margin-bottom: 1.5rem;
     padding: 0;
@@ -579,12 +576,12 @@
         <span class="recipe-option-description">James Hoffmann's guided V60 recipe, with a timer and adjustable dose.</span>
         <span class="recipe-option-action">Select recipe &rarr;</span>
       </button>
-      <div class="recipe-option recipe-option-unavailable">
+      <button class="recipe-option" id="sharingBtn" type="button">
         <span class="recipe-option-label">For sharing</span>
-        <h2 class="recipe-option-title">Multiple people</h2>
-        <p class="recipe-option-description">A V60 recipe for brewing more than one cup.</p>
-        <span class="recipe-option-action">Coming soon</span>
-      </div>
+        <span class="recipe-option-title">Ultimate V60</span>
+        <span class="recipe-option-description">James Hoffmann's 30g V60 recipe for sharing, with a guided timer.</span>
+        <span class="recipe-option-action">Select recipe &rarr;</span>
+      </button>
     </div>
     <p class="selection-status" id="selectionStatus" role="status"></p>
   </section>
@@ -593,12 +590,12 @@
   <button class="back-btn" id="backToRecipesBtn" type="button">&larr; All recipes</button>
   <header>
     <div class="eyebrow">James Hoffmann · V60</div>
-    <h1 id="recipeHeading" tabindex="-1"><em>Better 1 Cup</em> V60</h1>
-    <p class="subtitle">Bloom + 4 timed pours · ratio 1:16.67</p>
+    <h1 id="recipeHeading" tabindex="-1"><em id="recipeTitle">Better 1 Cup</em> V60</h1>
+    <p class="subtitle" id="recipeSubtitle">Bloom + 4 timed pours · ratio 1:16.67</p>
   </header>
 
   <!-- CALCULATOR -->
-  <div class="calc-card">
+  <div class="calc-card" id="calcCard">
     <label class="calc-label" for="doseSlider">Adjust coffee dose</label>
     <div class="slider-row">
       <div class="dose-display" id="doseDisplay">15<span>grams</span></div>
@@ -618,7 +615,7 @@
       <span class="stat-label">Total water</span>
     </div>
     <div class="stat-box">
-      <span class="stat-val">~3:00</span>
+      <span class="stat-val" id="statTarget">~3:00</span>
       <span class="stat-label">Drawdown target</span>
     </div>
   </div>
@@ -657,13 +654,13 @@
   </div>
 
   <!-- ADAPTATION TABLE -->
-  <div class="adapt-wrap">
+  <div class="adapt-wrap" id="adaptWrap">
     <div class="table-header">
       <div class="dot"></div>
-      <h2>Adaptation table 15–18g</h2>
+      <h2 id="adaptHeading">Adaptation table 15–18g</h2>
     </div>
     <table id="adaptTable">
-      <thead>
+      <thead id="adaptHead">
         <tr>
           <th>Stage</th>
           <th>15g</th>
@@ -681,7 +678,7 @@
   </div>
 
   <!-- TIPS -->
-  <div class="tips-card">
+  <div class="tips-card" id="oneCupTips">
     <div class="tips-title">Adaptation notes</div>
 
     <div class="tip-row">
@@ -709,21 +706,70 @@
     </div>
   </div>
 
+  <div class="tips-card" id="sharingTips" hidden>
+    <div class="tips-title">Recipe notes</div>
+    <div class="tip-row">
+      <div class="tip-icon">⚖️</div>
+      <div class="tip-text"><b>Recipe:</b> 30g coffee to 500g water, with 60g for the bloom, then pours of 240g and 200g.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">🌡️</div>
+      <div class="tip-text"><b>Coffee and water:</b> Start with a medium roast, medium-fine grind, and filtered water at <b>100°C / 212°F</b>.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">🧺</div>
+      <div class="tip-text"><b>Equipment:</b> A V60 and paper filter, gooseneck kettle, scale, and spoon.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">☕</div>
+      <div class="tip-text"><b>Prepare:</b> Rinse and heat the filter and brewer, then discard the rinse water. Add the coffee, flatten the bed, make a small well with a finger or spoon, and tare the scale.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">🔄</div>
+      <div class="tip-text"><b>Technique:</b> Swirl the bloom until even and lump-free. After the pours, stir gently with a spoon in both directions without making a whirlpool. Wait for the water level to fall, then swirl two or three times.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-icon">⏱️</div>
+      <div class="tip-text"><b>Drawdown:</b> The timer ends at the <b>3:30</b> guide; allow the coffee to finish draining. Adjust the grind to taste.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-text">Recipe reference: <a href="https://honestcoffeeguide.com/brew-recipes/james-hoffmann-v60/" style="color:var(--accent2)">Honest Coffee Guide</a>.</div>
+    </div>
+  </div>
+
   </section>
   </main>
 </div>
 
 <script>
+  const recipes = {
+    oneCup: {
+      title: 'Better 1 Cup', subtitle: 'Bloom + 4 timed pours · ratio 1:16.67',
+      doses: [15, 15.5, 16, 16.5, 17, 17.5, 18], dose: 15,
+      fractions: [0.2, 0.4, 0.6, 0.8, 1],
+      times: [0, 10, 15, 45, 60, 70, 80, 90, 100, 110, 120, 125, 180],
+      types: ['bloom','wait','wait','pour','wait','pour','wait','pour','wait','pour','final','wait','done'],
+      totalSecs: 180, elapsed: 0, lastStep: -1
+    },
+    sharing: {
+      title: 'Ultimate', subtitle: 'Bloom + 2 timed pours · ratio 1:16.67',
+      dose: 30,
+      fractions: [0.12, 0.6, 1],
+      times: [0, 10, 20, 45, 75, 105, 110, 125, 130, 210],
+      types: ['bloom','wait','wait','pour','pour','final','wait','final','wait','done'],
+      totalSecs: 210, elapsed: 0, lastStep: -1
+    }
+  };
+  let recipe = recipes.oneCup;
+
   function calc(dose) {
-    const targets = Array.from({ length: 5 }, (_, i) =>
-      Math.round(dose * 50 / 3 * (i + 1) / 5)
-    );
+    const targets = recipe.fractions.map(fraction => Math.round(dose * 50 / 3 * fraction));
     const pours = targets.map((target, i) => target - (targets[i - 1] || 0));
-    return { total: targets[4], targets, pours };
+    return { total: targets[targets.length - 1], targets, pours };
   }
 
   function renderBrewTable(d) {
-    const rows = [
+    const rows = recipe === recipes.oneCup ? [
       { time: '0:00–0:10', cls: 'bloom-row', tag: 'bloom', label: 'Bloom', action: 'Pour to wet the coffee', add: `+${d.pours[0]}g`, total: `${d.targets[0]}g` },
       { time: '0:10–0:15', cls: 'action-row', tag: 'wait', label: 'Swirl', action: 'Gently swirl the brewer', add: '—', total: `${d.targets[0]}g` },
       { time: '0:15–0:45', cls: 'action-row', tag: 'wait', label: 'Wait', action: 'Let the coffee bloom', add: '—', total: `${d.targets[0]}g` },
@@ -737,6 +783,17 @@
       { time: '2:00–2:05', cls: 'action-row', tag: 'final', label: 'Swirl', action: 'Gently swirl the brewer', add: '—', total: `${d.total}g` },
       { time: '2:05–3:00', cls: 'action-row', tag: 'wait', label: 'Drawdown', action: 'Allow the coffee to drain; timing may vary', add: '—', total: `${d.total}g` },
       { time: '3:00', cls: 'action-row', tag: 'final', label: 'Target', action: 'Check the drawdown and taste your coffee', add: '—', total: `${d.total}g` },
+    ] : [
+      { time: '0:00–0:10', cls: 'bloom-row', tag: 'bloom', label: 'Bloom', action: 'Spiral out from the well to wet all the grounds', add: `+${d.pours[0]}g`, total: `${d.targets[0]}g` },
+      { time: '0:10–0:20', cls: 'action-row', tag: 'wait', label: 'Swirl', action: 'Swirl until the mixture is even and lump-free', add: '—', total: `${d.targets[0]}g` },
+      { time: '0:20–0:45', cls: 'action-row', tag: 'wait', label: 'Wait', action: 'Let the coffee bloom', add: '—', total: `${d.targets[0]}g` },
+      { time: '0:45–1:15', cls: 'pour-row', tag: 'pour', label: 'Pour 1', action: 'Pour from the centre outwards to churn the bed, then in circles until the V60 is full', add: `+${d.pours[1]}g`, total: `${d.targets[1]}g` },
+      { time: '1:15–1:45', cls: 'pour-row', tag: 'pour', label: 'Pour 2', action: 'Pour into the centre, keeping the brewer full', add: `+${d.pours[2]}g`, total: `${d.targets[2]}g` },
+      { time: '1:45–1:50', cls: 'action-row', tag: 'final', label: 'Stir', action: 'Using a spoon, stir gently in each direction without making a whirlpool', add: '—', total: `${d.total}g` },
+      { time: '1:50–2:05', cls: 'action-row', tag: 'wait', label: 'Wait', action: 'Let the water level fall enough to swirl', add: '—', total: `${d.total}g` },
+      { time: '2:05–2:10', cls: 'action-row', tag: 'final', label: 'Swirl', action: 'Gently swirl the brewer two or three times', add: '—', total: `${d.total}g` },
+      { time: '2:10–3:30', cls: 'action-row', tag: 'wait', label: 'Drawdown', action: 'Allow the coffee to drain; timing may vary', add: '—', total: `${d.total}g` },
+      { time: '3:30', cls: 'action-row', tag: 'final', label: 'Target', action: 'Check the drawdown and taste your coffee', add: '—', total: `${d.total}g` },
     ];
 
     const tagClass = { bloom: 'tag-bloom', pour: 'tag-pour', wait: 'tag-wait', final: 'tag-final' };
@@ -751,19 +808,17 @@
   }
 
   function renderAdaptTable(activeDose) {
-    const doses = [15, 15.5, 16, 16.5, 17, 17.5, 18];
+    const doses = recipe.doses;
     const stages = [
       { label: 'Bloom', fn: d => `+${d.pours[0]}g` },
-      { label: 'Pour 1', fn: d => `+${d.pours[1]}g` },
-      { label: 'Pour 2', fn: d => `+${d.pours[2]}g` },
-      { label: 'Pour 3', fn: d => `+${d.pours[3]}g` },
-      { label: 'Pour 4', fn: d => `+${d.pours[4]}g` },
+      ...recipe.fractions.slice(1).map((_, i) => ({ label: `Pour ${i + 1}`, fn: d => `+${d.pours[i + 1]}g` })),
       { label: 'Total water', fn: d => `${d.total}g` },
     ];
 
     const calcs = doses.map(calc);
     const activeIdx = doses.indexOf(activeDose);
 
+    document.getElementById('adaptHead').innerHTML = `<tr><th>Stage</th>${doses.map(dose => `<th>${dose}g</th>`).join('')}</tr>`;
     document.getElementById('adaptBody').innerHTML = stages.map(s => `
       <tr ${s.label === 'Total water' ? 'style="border-top:2px solid var(--border)"' : ''}>
         <td>${s.label}</td>
@@ -773,6 +828,7 @@
   }
 
   function update(dose) {
+    recipe.dose = dose;
     const d = calc(dose);
     document.getElementById('doseDisplay').innerHTML = `${dose}<span>grams</span>`;
     document.getElementById('totalWater').textContent = d.total;
@@ -780,14 +836,11 @@
     document.getElementById('statDose').textContent = `${dose}g`;
     document.getElementById('statTotal').textContent = `${d.total}g`;
     renderBrewTable(d);
-    renderAdaptTable(dose);
+    if (recipe === recipes.oneCup) renderAdaptTable(dose);
     if (lastStepIdx >= 0) highlightStep();
   }
 
   // TIMER
-  const ROW_TIMES  = [0, 10, 15, 45, 60, 70, 80, 90, 100, 110, 120, 125, 180];
-  const STEP_TYPES = ['bloom','wait','wait','pour','wait','pour','wait','pour','wait','pour','final','wait','done'];
-  const TOTAL_SECS = 180;
   let timerInterval = null;
   let timerElapsed = 0;
   let timerRunning = false;
@@ -796,12 +849,33 @@
   const recipeSelection = document.getElementById('recipeSelection');
   const oneCupRecipe = document.getElementById('oneCupRecipe');
 
-  document.getElementById('oneCupBtn').addEventListener('click', () => {
+  function selectRecipe(selected) {
+    recipe = selected;
+    timerElapsed = recipe.elapsed;
+    lastStepIdx = recipe.lastStep;
+    const slider = document.getElementById('doseSlider');
+    if (recipe === recipes.oneCup) slider.value = recipe.dose;
+    document.getElementById('recipeTitle').textContent = recipe.title;
+    document.getElementById('recipeSubtitle').textContent = recipe.subtitle;
+    document.getElementById('statTarget').textContent = `~${fmtTime(recipe.totalSecs)}`;
+    document.getElementById('calcCard').hidden = recipe !== recipes.oneCup;
+    document.getElementById('adaptWrap').hidden = recipe !== recipes.oneCup;
+    document.getElementById('oneCupTips').hidden = recipe !== recipes.oneCup;
+    document.getElementById('sharingTips').hidden = recipe !== recipes.sharing;
+    document.getElementById('timerDisplay').textContent = fmtTime(timerElapsed);
+    document.getElementById('timerBarFill').style.width = `${timerElapsed / recipe.totalSecs * 100}%`;
+    const start = document.getElementById('startStopBtn');
+    start.disabled = timerElapsed >= recipe.totalSecs;
+    start.textContent = start.disabled ? 'Done' : lastStepIdx >= 0 ? 'Resume' : 'Start';
+    update(recipe.dose);
     recipeSelection.hidden = true;
     oneCupRecipe.hidden = false;
     document.getElementById('recipeHeading').focus();
     window.scrollTo(0, 0);
-  });
+  }
+
+  document.getElementById('oneCupBtn').addEventListener('click', () => selectRecipe(recipes.oneCup));
+  document.getElementById('sharingBtn').addEventListener('click', () => selectRecipe(recipes.sharing));
 
   document.getElementById('backToRecipesBtn').addEventListener('click', () => {
     const status = document.getElementById('selectionStatus');
@@ -810,10 +884,12 @@
       timerInterval = null;
       timerRunning = false;
       document.getElementById('startStopBtn').textContent = 'Resume';
-      status.textContent = 'Your brew timer is paused. Select Better 1 Cup to resume it.';
+      status.textContent = `Your brew timer is paused. Select ${recipe.title} to resume it.`;
     } else {
       status.textContent = '';
     }
+    recipe.elapsed = timerElapsed;
+    recipe.lastStep = lastStepIdx;
     oneCupRecipe.hidden = true;
     recipeSelection.hidden = false;
     document.getElementById('selectionHeading').focus();
@@ -895,9 +971,10 @@
   }
 
   // Longer flowing tone with slight detune – played when a Pour step begins
-  function playPourSound() {
+  function playPourSound(delay = 0) {
     try {
       const ctx = _audioCtx();
+      const t = ctx.currentTime + delay;
       // Main tone
       const osc1 = ctx.createOscillator();
       const osc2 = ctx.createOscillator();
@@ -905,12 +982,12 @@
       osc1.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
       osc1.type = 'sine'; osc1.frequency.value = 660;
       osc2.type = 'sine'; osc2.frequency.value = 664; // slight detune for warmth
-      gain.gain.setValueAtTime(0, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.05);
-      gain.gain.setValueAtTime(0.3, ctx.currentTime + 0.35);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
-      osc1.start(ctx.currentTime); osc1.stop(ctx.currentTime + 0.7);
-      osc2.start(ctx.currentTime); osc2.stop(ctx.currentTime + 0.7);
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.3, t + 0.05);
+      gain.gain.setValueAtTime(0.3, t + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+      osc1.start(t); osc1.stop(t + 0.7);
+      osc2.start(t); osc2.stop(t + 0.7);
     } catch (e) { console.error('Audio cue could not be played:', e); }
   }
 
@@ -932,7 +1009,7 @@
     } catch (e) { console.error('Audio cue could not be played:', e); }
   }
 
-  // Three descending tones – played when timer auto-stops at 3:00
+  // Three descending tones – played when the timer reaches the drawdown target
   function playEndSound() {
     try {
       const ctx = _audioCtx();
@@ -951,7 +1028,7 @@
   }
 
   function playSoundForStep(idx) {
-    const type = STEP_TYPES[idx];
+    const type = recipe.types[idx];
     if (type === 'bloom')       playBloomSound();
     else if (type === 'pour')   playPourSound();
     else if (type === 'done')   { /* handled by stopTimer */ }
@@ -961,10 +1038,11 @@
   function highlightStep() {
     const rows = document.querySelectorAll('#brewBody tr');
     let activeIdx = -1;
-    ROW_TIMES.forEach((t, i) => { if (timerElapsed >= t) activeIdx = i; });
+    recipe.times.forEach((t, i) => { if (timerElapsed >= t) activeIdx = i; });
     if (activeIdx !== lastStepIdx) {
-      if (lastStepIdx >= 0 && STEP_TYPES[lastStepIdx] === 'pour') {
+      if (lastStepIdx >= 0 && recipe.types[lastStepIdx] === 'pour') {
         playPourCompleteSound();
+        if (recipe.types[activeIdx] === 'pour') playPourSound(0.35);
       } else {
         playSoundForStep(activeIdx);
       }
@@ -985,9 +1063,9 @@
   function timerTick() {
     timerElapsed++;
     document.getElementById('timerDisplay').textContent = fmtTime(timerElapsed);
-    document.getElementById('timerBarFill').style.width = Math.min(timerElapsed / TOTAL_SECS * 100, 100) + '%';
+    document.getElementById('timerBarFill').style.width = Math.min(timerElapsed / recipe.totalSecs * 100, 100) + '%';
     highlightStep();
-    if (timerElapsed >= TOTAL_SECS) stopTimer();
+    if (timerElapsed >= recipe.totalSecs) stopTimer();
   }
 
   document.getElementById('startStopBtn').addEventListener('click', () => {
